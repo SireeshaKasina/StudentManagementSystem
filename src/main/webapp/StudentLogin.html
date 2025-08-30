@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Student Login</title>
+<style>
+  /* Full page with flex center */
+  body, html {
+    height: 100%;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* White box container */
+  .form-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px 40px;
+    border-radius: 10px;
+    box-sizing: border-box;
+    box-shadow: 0 0 20px rgba(0,0,0,0.15);
+    width: 350px;
+    transition: box-shadow 0.3s ease;
+  }
+
+  /* Highlight on focus inside or hover */
+  .form-container:focus-within,
+  .form-container:hover {
+    box-shadow: 0 0 15px 3px #007BFF;
+  }
+
+  /* Also highlight button when hovering the container */
+  .form-container:hover input[type="submit"] {
+    background-color: #0056b3;
+  }
+
+  /* Input and button same size */
+  input[type="text"],
+  input[type="submit"] {
+    width: 100%;
+    height: 42px;             /* Same height */
+    font-size: 1em;
+    border-radius: 6px;
+    border: 1.8px solid #bbb;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+  }
+
+  input[type="text"] {
+    padding: 8px 12px;
+    margin-bottom: 20px;
+    transition: border-color 0.3s ease;
+  }
+
+  input[type="text"]:focus {
+    border-color: #007BFF;
+    outline: none;
+  }
+
+  input[type="submit"] {
+    background-color: #007BFF;
+    border: none;
+    color: white;
+    cursor: pointer;
+  }
+
+  input[type="submit"]:hover {
+    background-color: #003d80;
+  }
+</style>
+<script>
+  function validateForm(event) {
+    const rollno = document.getElementById('rollno').value.trim();
+    if (rollno === '') {
+      alert('Please enter your Roll Number.');
+      event.preventDefault();
+      return false;
+    }
+    if (!/^\d+$/.test(rollno)) {
+      alert('Roll Number should contain only digits.');
+      event.preventDefault();
+      return false;
+    }
+    return true;
+  }
+</script>
+</head>
+<body>
+
+<div class="form-container">
+  <form action="slogin" method="post" onsubmit="return validateForm(event);">
+    <input type="text" id="rollno" name="rollno" placeholder="Enter Roll Number" />
+    <input type="submit" value="Student Login" />
+  </form>
+</div>
+
+</body>
+</html>

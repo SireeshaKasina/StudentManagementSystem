@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Add Student</title>
+  <style>
+    /* Background with fixed image and dark overlay */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: rgba(0, 0, 0, 0.4); /* dark overlay */
+      z-index: 0;
+    }
+
+    /* Form container styles */
+    .form-container {
+      position: relative;
+      z-index: 1;
+      background-color: rgba(255, 255, 255, 0.9);
+      padding: 20px 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      width: 320px;
+      transition: all 0.3s ease;
+    }
+
+    .form-container:hover {
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      transform: scale(1.02);
+      border: 1px solid #4CAF50;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #333;
+      font-size: 22px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 7px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      background-color: #fafafa;
+    }
+
+    input[type="submit"] {
+      margin-top: 15px;
+      width: 100%;
+      padding: 9px;
+      background-color: #4CAF50;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #388e3c;
+    }
+  </style>
+  <script>
+    function validateForm() {
+      const fields = ["rollno", "name", "course", "cjava", "ajava", "ui", "db", "tools"];
+      for (let field of fields) {
+        let value = document.forms["studentForm"][field].value;
+        if (value.trim() === "") {
+          alert("Please fill all fields. '" + field + "' is empty.");
+          return false;
+        }
+      }
+      return true;
+    }
+  </script>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Add Student</h2>
+    <form name="studentForm" action="addStudent" method="post" onsubmit="return validateForm()">
+      <label for="rollno">Roll No</label>
+      <input type="text" name="rollno" id="rollno" />
+
+      <label for="name">Name</label>
+      <input type="text" name="name" id="name" />
+
+      <label for="course">Course</label>
+      <input type="text" name="course" id="course" />
+
+      <label for="cjava">Core Java Marks</label>
+      <input type="text" name="cjava" id="cjava" />
+
+      <label for="ajava">Adv Java Marks</label>
+      <input type="text" name="ajava" id="ajava" />
+
+      <label for="ui">UI Marks</label>
+      <input type="text" name="ui" id="ui" />
+
+      <label for="db">DB Marks</label>
+      <input type="text" name="db" id="db" />
+
+      <label for="tools">Tools Marks</label>
+      <input type="text" name="tools" id="tools" />
+
+      <input type="submit" value="Add Student" />
+    </form>
+  </div>
+</body>
+</html>
